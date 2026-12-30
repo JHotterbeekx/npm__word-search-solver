@@ -245,6 +245,52 @@ describe('Test matrix', function() {
       ];
       assertMatrix(matrix, ['flower'], [{ start: [2, 0], end: [2, 5] }]);
   });
+  it('Should solve a puzzle, when rows are arrays of letters', function() {
+    const matrix = [
+        [ 'c', 'i', 'o', 't' ],
+        [ 'a', 'o', 'a', 'h' ],
+        [ 'u', 'b', 'w', 'z' ],
+        [ 'q', 'x', 'a', 'm' ],
+      ];
+      assertMatrix(
+        matrix,
+        ['bat', 'cow', 'max'],
+        [
+          { start: [2, 1], end: [0, 3] },
+          { start: [0, 0], end: [2, 2] },
+          { start: [3, 3], end: [3, 1] }
+        ]);
+  });
+  it('Should solve a puzzle, when rows are arrays with the whole row as one string', function() {
+    const matrix = [
+        [ 'ciot' ],
+        [ 'aoah' ],
+        [ 'ubwz' ],
+        [ 'qxam' ],
+      ];
+      assertMatrix(
+        matrix,
+        ['bat', 'cow', 'max'],
+        [
+          { start: [2, 1], end: [0, 3] },
+          { start: [0, 0], end: [2, 2] },
+          { start: [3, 3], end: [3, 1] }
+        ]);
+  });
+  it('Should solve a puzzle, when rows are arrays with empty cells', function() {
+    const matrix = [
+        [ 'c', '', 'p' ],
+        [ 'a', null, 'e' ],
+        [ 't', undefined, 'a' ],
+      ];
+      assertMatrix(
+        matrix,
+        ['cat', 'pea'],
+        [
+          { start: [0, 0], end: [2, 0] },
+          { start: [0, 2], end: [2, 2] }
+        ]);
+  });
   it('Should solve this real 11x11 puzzle', function() {
     const matrix = [
       'lecliffbvic',

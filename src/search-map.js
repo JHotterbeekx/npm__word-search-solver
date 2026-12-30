@@ -21,8 +21,9 @@ module.exports = class SearchMap {
   }
 
   BuildMap(matrix) {
+    // A row is a string, an array of letters or an array with the whole row as one string
     this.IndexedMatrix = matrix.map((row, rowIndex) => 
-      String(row).split('').map((col, colIndex) => 
+      (Array.isArray(row) && row.length > 1 ? Array.from(row, String) : String(row).split('')).map((col, colIndex) => 
         new Character(col).atRow(rowIndex).atColumn(colIndex)
       )
     );
